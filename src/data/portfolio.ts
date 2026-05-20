@@ -124,7 +124,7 @@ export const experiences = [
     description:
       "Building and maintaining full-stack features for a vinyl records platform, handling everything from API design to frontend UI. Working remotely across time zones to deliver music discovery and catalog management features.",
     skills: ["MongoDB", "Next.js", "Node.js", "TypeScript"],
-    logo: "/nivessa_logo.png",
+    logo: "/image.png",
     badge: "NV",
   },
   {

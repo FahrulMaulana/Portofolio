@@ -46,7 +46,7 @@ export default function Hero() {
             >
               {personalInfo.firstName}
               <br />
-              {personalInfo.lastName}
+              <span className="text-[#aaff45]">{personalInfo.lastName}</span>
             </motion.h1>
 
             {/* Mobile-only photo — between name and description */}

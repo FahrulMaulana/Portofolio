@@ -77,7 +77,7 @@ export default function Navbar() {
             onClick={() => scrollTo("home")}
             className="text-white font-bold text-lg tracking-widest"
           >
-            FM<span className="text-white/30">.</span>
+            Fahrul Maulana<span className="text-white/30">.</span>
           </button>
 
           {/* Desktop Nav */}
