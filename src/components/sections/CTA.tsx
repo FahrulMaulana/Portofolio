@@ -28,14 +28,14 @@ export default function CTA() {
             </p>
 
             {/* Circular CTA button */}
-            <motion.button
+            {/* <motion.button
               onClick={scrollToContact}
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.96 }}
               className="w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full bg-[#aaff45] text-[#0a0a0a] font-semibold text-sm sm:text-base flex-shrink-0 flex items-center justify-center shadow-[0_0_40px_rgba(170,255,69,0.3)] hover:shadow-[0_0_60px_rgba(170,255,69,0.45)] transition-shadow"
             >
               Start Project
-            </motion.button>
+            </motion.button> */}
           </div>
 
           {/* Line 3 */}
