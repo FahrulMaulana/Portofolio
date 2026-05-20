@@ -20,7 +20,7 @@ const experiences: ExperienceItem[] = [
     badge: "NV",
   },
   {
-    company: "Universitas Pamulang",
+    company: "Pamulang University",
     role: "Back End Developer",
     employmentType: "Full-time",
     period: "Sep 2024 - Present · 1 yr 8 mos",
@@ -29,14 +29,14 @@ const experiences: ExperienceItem[] = [
     badge: "UP",
   },
   {
-    company: "Universitas Pamulang",
+    company: "Pamulang University",
     role: "Back End Developer",
     employmentType: "Apprenticeship",
     period: "Jan 2024 - Aug 2024 · 8 mos",
     location: "Tangerang Selatan, Banten, Indonesia",
     skills: "NestJS, JavaScript and +3 skills",
     description:
-      "Universitas Pamulang berada di bawah Yayasan Sasmita Jaya Group. Sebagai intern, saya membangun sistem PMB Online untuk SMK 1 Sasmita dan SMK 2 Sasmita sebagai bagian dari pengembangan ekosistem digital yayasan.",
+      "Pamulang University berada di bawah Yayasan Sasmita Jaya Group. Sebagai intern, saya membangun sistem PMB Online untuk SMK 1 Sasmita dan SMK 2 Sasmita sebagai bagian dari pengembangan ekosistem digital yayasan.",
     badge: "UP",
   },
   {

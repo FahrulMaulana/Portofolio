@@ -52,7 +52,7 @@ export default function Experience() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-white/[0.08] hidden sm:block" />
+          <div className="absolute left-6 top-0 bottom-0 w-px bg-[#aaff45]/30 hidden sm:block" />
 
           <div className="space-y-10">
             {groups.map((group, gi) => (

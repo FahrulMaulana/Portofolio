@@ -54,7 +54,7 @@ export default function Process() {
               className="bg-[#0a0a0a] p-8 lg:p-10 hover:bg-[#111111] transition-colors duration-300 group"
             >
               {/* Number */}
-              <p className="text-5xl lg:text-6xl font-extrabold text-white/[0.06] group-hover:text-[#aaff45]/20 transition-colors duration-300 mb-6 leading-none">
+              <p className="text-5xl lg:text-6xl font-extrabold text-[#aaff45]/30  group-hover:text-[#aaff45]/50 transition-colors duration-300 mb-6 leading-none">
                 {step.number}
               </p>
 

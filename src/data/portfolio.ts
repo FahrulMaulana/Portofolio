@@ -8,7 +8,7 @@ export const personalInfo = {
   lastName: "Maulana",
   role: "Full Stack Developer",
   tagline: "Hey, 👋 I'm a Full Stack Developer",
-  email: "fahrulmaulana.dev@gmail.com",
+  email: "fahruluyah12@gmail.com",
   phone: "+62 812-1215-4019",
   bio: "I craft fast, scalable, and user-friendly web applications with modern JavaScript frameworks — combining React on the frontend with robust server-side solutions using Node.js.",
   cvUrl: "/fahrulCV.pdf",
@@ -128,14 +128,14 @@ export const experiences = [
     badge: "NV",
   },
   {
-    company: "Universitas Pamulang",
+    company: "Pamulang University",
     role: "Back End Developer",
     type: "Full-time · Apprenticeship",
     period: "Jan 2024 – Present",
     duration: "2 yrs 5 mos",
     location: "Tangerang Selatan, Banten, Indonesia · On-site",
     description:
-      "Started as an intern at Yayasan Sasmita Jaya (Universitas Pamulang), building an Online Student Admission (PMB) system for SMK 1 & SMK 2 Sasmita end-to-end. Continued as a full-time Back End Developer, developing and maintaining server-side systems for the university's internal digital infrastructure — designing RESTful APIs, managing databases, and collaborating with cross-functional teams.",
+      "Started as an intern at Yayasan Sasmita Jaya (Pamulang University), building an Online Student Admission (PMB) system for SMK 1 & SMK 2 Sasmita end-to-end. Continued as a full-time Back End Developer, developing and maintaining server-side systems for the university's internal digital infrastructure — designing RESTful APIs, managing databases, and collaborating with cross-functional teams.",
     skills: ["NestJS", "Node.js", "PostgreSQL", "PHP", "Laravel", "JavaScript", "REST API"],
     logo: "/UNPAM_logo1.png",
     badge: "UP",
@@ -216,7 +216,7 @@ export const testimonials = [
 //  Clients (marquee logos / names)
 // ─────────────────────────────────────────────────────────────
 export const clients = [
-  { name: "Universitas Pamulang", logo: "/UNPAM_logo1.png" },
+  { name: "Pamulang University", logo: "/UNPAM_logo1.png" },
   { name: "Nivessa Vinyl",        logo: null },
   { name: "Nexinus",              logo: "/nexinus_logo.jpeg" },
   { name: "Indian Jaya",          logo: null },

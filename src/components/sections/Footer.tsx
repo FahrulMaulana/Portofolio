@@ -105,7 +105,7 @@ export default function Footer() {
       </div>
 
       {/* ── Email + Phone ────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-10">
+      {/* <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-10">
         <a
           href={`mailto:${personalInfo.email}`}
           className="block text-lg sm:text-xl lg:text-2xl font-semibold text-white hover:text-white/70 transition-colors mb-1"
@@ -118,7 +118,7 @@ export default function Footer() {
         >
           {personalInfo.phone}
         </a>
-      </div>
+      </div> */}
 
       {/* ── Closing divider tag: </ ─────────────── > */}
       <div className="max-w-7xl mx-auto px-6 lg:px-12">

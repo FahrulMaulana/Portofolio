@@ -3,9 +3,9 @@ import { StickyScroll } from "@/components/ui/sticky-scroll-reveal";
 
 const content = [
   {
-    title: "Backend Developer at Universitas Pamulang",
+    title: "Backend Developer at Pamulang University",
     description:
-    "As a backend developer at Universitas Pamulang, I was responsible for building and maintaining scalable RESTful APIs, managing databases using Prisma ORM, and implementing authentication and role-based access control. I collaborated closely with frontend developers to ensure seamless integration and contributed to several campus systems that improved administrative workflows and student services.",
+    "As a backend developer at Pamulang University, I was responsible for building and maintaining scalable RESTful APIs, managing databases using Prisma ORM, and implementing authentication and role-based access control. I collaborated closely with frontend developers to ensure seamless integration and contributed to several campus systems that improved administrative workflows and student services.",
     content: (
       <div className="h-full w-full flex items-center justify-center text-white">
         <img
