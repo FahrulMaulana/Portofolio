@@ -48,11 +48,14 @@ export default function Navbar() {
   }, []);
 
   const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
     setMobileOpen(false);
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }, 300);
   };
 
   return (
@@ -120,7 +123,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="md:hidden overflow-hidden border-t border-white/[0.06] bg-[#0a0a0a]"
+              className="md:hidden overflow-hidden border-t border-white/[0.06] bg-[#0a0a0a] relative z-[60]"
             >
               <div className="py-4 space-y-1">
                 {NAV_LINKS.map(({ label, href }) => (
