@@ -98,6 +98,16 @@ export const projects = [
     tags: ["Next.js", "MongoDB", "Tailwind CSS"],
     link: "#",
   },
+  {
+    id: 6,
+    title: "Nivessa",
+    designation: "Vinyl Records E-Commerce Platform",
+    description:
+      "Full-stack e-commerce platform for one of LA's largest vinyl record stores. Features a 300,000+ product catalog, cart & wishlist, buy/sell/trade system, live events listings, in-store inventory management, and worldwide shipping.",
+    image: "/nivessa.png",
+    tags: ["Next.js", "Node.js", "PostgreSQL", "REST API"],
+    link: "https://nivessa.com",
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -120,26 +130,13 @@ export const experiences = [
   {
     company: "Universitas Pamulang",
     role: "Back End Developer",
-    type: "Full-time",
-    period: "Sep 2024 – Present",
-    duration: "1 yr 9 mos",
+    type: "Full-time · Apprenticeship",
+    period: "Jan 2024 – Present",
+    duration: "2 yrs 5 mos",
     location: "Tangerang Selatan, Banten, Indonesia · On-site",
     description:
-      "Developing and maintaining server-side systems for the university's internal digital infrastructure. Responsible for designing RESTful APIs, managing databases, and collaborating with cross-functional teams to deliver reliable backend services.",
+      "Started as an intern at Yayasan Sasmita Jaya (Universitas Pamulang), building an Online Student Admission (PMB) system for SMK 1 & SMK 2 Sasmita end-to-end. Continued as a full-time Back End Developer, developing and maintaining server-side systems for the university's internal digital infrastructure — designing RESTful APIs, managing databases, and collaborating with cross-functional teams.",
     skills: ["NestJS", "Node.js", "PostgreSQL", "PHP", "Laravel", "JavaScript", "REST API"],
-    logo: "/UNPAM_logo1.png",
-    badge: "UP",
-  },
-  {
-    company: "Universitas Pamulang",
-    role: "Back End Developer",
-    type: "Apprenticeship",
-    period: "Jan 2024 – Aug 2024",
-    duration: "8 mos",
-    location: "Tangerang Selatan, Banten, Indonesia",
-    description:
-      "Interned at Yayasan Sasmita Jaya (Universitas Pamulang), where I built an Online Student Admission (PMB) system for SMK 1 Sasmita & SMK 2 Sasmita — one of the foundation's many business initiatives. Handled backend architecture, API development, and database design end-to-end.",
-    skills: ["NestJS", "JavaScript", "Node.js", "PostgreSQL", "REST API"],
     logo: "/UNPAM_logo1.png",
     badge: "UP",
   },
