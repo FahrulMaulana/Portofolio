@@ -28,10 +28,10 @@ export function AuroraButton({
       {/* Button */}
       <button
         className={cn(
-          "relative rounded-lg bg-slate-950/90 px-4 py-2",
-          "text-slate-100 shadow-xl",
-          "transition-all hover:bg-slate-950/70",
-          "group border border-slate-800",
+          "relative rounded-lg bg-white/90 px-4 py-2",
+          "text-white shadow-xl",
+          "transition-all hover:bg-slate-100 dark:bg-slate-950/90 dark:text-slate-100 dark:hover:bg-slate-950/70",
+          "group border border-slate-300/80 dark:border-slate-800",
           className
         )}
         {...props}

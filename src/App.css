@@ -1,40 +1,113 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* =============================================
+   DESIGN SYSTEM – DevSync inspired dark theme
+   ============================================= */
 
-@custom-variant dark (&:is(.dark *));
-
-@layer base {
-  * {
-    @apply border-gray-200 outline-blue-500/50;
-  }
-  body {
-    @apply bg-transparent text-gray-100;
-    overflow-x: hidden; /* Mencegah scroll horizontal */
-    overflow-y: auto; 
-    width: 100%;
-    max-width: 100vw;
-    margin: 0;
-    padding: 0;
-  }
-  html {
-    overflow-x: hidden; /* Mencegah scroll horizontal */
-    overflow-y: auto; 
-    width: 100%;
-    max-width: 100vw;
-  }
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-card: #161616;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-muted: #444444;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.25);
+  /* Stabilo green accent */
+  --accent: #aaff45;
+  --accent-dim: rgba(170, 255, 69, 0.12);
+  --accent-border: rgba(170, 255, 69, 0.3);
 }
 
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    font-family: "Inter", "Poppins", "Segoe UI", system-ui, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #111111; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+}
+
+/* ── Marquee ─────────────────────────────── */
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Accordion smooth height ─────────────── */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease;
+}
+
+/* ── Section label (// label style) ──────── */
+.section-label {
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* ── Portfolio shell container ───────────── */
 .portfolio-shell {
-  position: relative;
+  background-color: #0a0a0a;
   min-height: 100vh;
-  width: 100vw;
+  width: 100%;
   overflow-x: hidden;
-  background:
-    radial-gradient(circle at 15% 18%, rgba(56, 189, 248, 0.2), transparent 38%),
-    radial-gradient(circle at 82% 72%, rgba(34, 211, 238, 0.18), transparent 42%),
-    radial-gradient(circle at 52% -12%, rgba(249, 115, 22, 0.14), transparent 36%),
-    linear-gradient(180deg, #04070f 0%, #081226 42%, #0a1e36 100%);
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+}
+
+@keyframes themeWash {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
 }
 
 .portfolio-bg-layer {
@@ -202,6 +275,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body,
+  html,
+  .portfolio-shell {
+    transition: none;
+  }
+
+  :root.theme-switching body::before {
+    animation: none;
+  }
+
   .portfolio-bg-grid,
   .portfolio-bg-beam--a,
   .portfolio-bg-beam--b,

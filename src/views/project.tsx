@@ -38,10 +38,10 @@ function AnimatedTestimonialsDemo() {
   return (
 <div className="pt-40">
   <div className="text-center pb-10 lg:pb-20">
-    <h2 className="text-4xl lg:text-5xl font-bold text-white font-bold  mb-4 px-4 mt-1">
+    <h2 className="mt-1 mb-4 px-4 text-4xl font-bold text-slate-950 transition-colors duration-300 dark:text-white lg:text-5xl">
      Newest Project
     </h2>
-    <p className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto px-4">
+    <p className="mx-auto max-w-3xl px-4 text-base text-slate-700 transition-colors duration-300 dark:text-slate-300 sm:text-lg">
       Check out some of my recent projects and applications I've built.
     </p>
   </div>

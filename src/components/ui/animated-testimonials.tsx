@@ -120,13 +120,13 @@ export const AnimatedTestimonials = ({
               ease: "easeInOut",
             }}
           >
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-slate-900 transition-colors duration-300 dark:text-white">
               {testimonials[active].name}
             </h3>
-            <p className="text-sm text-white">
+            <p className="text-sm text-slate-700 transition-colors duration-300 dark:text-slate-300">
               {testimonials[active].designation}
             </p>
-            <motion.p className="text-lg text-white mt-8">
+            <motion.p className="mt-8 text-lg text-slate-800 transition-colors duration-300 dark:text-slate-100">
               {testimonials[active].quote.split(" ").map((word, index) => (
                 <motion.span
                   key={index}
@@ -157,11 +157,11 @@ export const AnimatedTestimonials = ({
     onClick={handlePrev}
     onMouseEnter={() => setActiveButton("prev")}
     onMouseLeave={() => setActiveButton(null)}
-    className={`h-7 w-7 rounded-full bg-white flex items-center justify-center group/button 
-      ${activeButton === "prev" ? "border-2 border-purple-500" : "border-2 border-purple-500"} 
+    className={`group/button flex h-7 w-7 items-center justify-center rounded-full border-2 border-cyan-500 bg-slate-100 transition-all duration-300 dark:bg-white/10
+      ${activeButton === "prev" ? "dark:bg-white/20" : ""} 
       transition-all duration-300`}
   >
-    <span className="h-5 w-5 text-white group-hover/button:rotate-12 transition-transform duration-300">
+    <span className="h-5 w-5 text-slate-800 transition-transform duration-300 group-hover/button:rotate-12 dark:text-white">
       {"<"}
     </span>
   </button>
@@ -169,11 +169,11 @@ export const AnimatedTestimonials = ({
     onClick={handleNext}
     onMouseEnter={() => setActiveButton("next")}
     onMouseLeave={() => setActiveButton(null)}
-    className={`h-7 w-7 rounded-full bg-purple-900/20 flex items-center justify-center group/button 
-      ${activeButton === "next" ? "border-2 border-purple-500" : "border-2 border-purple-500"} 
+    className={`group/button flex h-7 w-7 items-center justify-center rounded-full border-2 border-cyan-500 bg-slate-100 transition-all duration-300 dark:bg-cyan-900/20
+      ${activeButton === "next" ? "dark:bg-cyan-800/30" : ""} 
       transition-all duration-300`}
   >
-    <span className="h-5 w-5 text-white group-hover/button:-rotate-12 transition-transform duration-300">
+    <span className="h-5 w-5 text-slate-800 transition-transform duration-300 group-hover/button:-rotate-12 dark:text-white">
       {">"}
     </span>
   </button>

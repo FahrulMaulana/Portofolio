@@ -49,13 +49,13 @@ function Hero() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 flex-grow ">
             <div className="flex flex-col justify-center md:order-2">
               <div>
-                <h1 className="text-white text-2xl md:text-3xl lg:text-4xl font-bold">Hi, It`s Fahrul Maulana</h1>
+                <h1 className="text-2xl font-bold text-slate-950 transition-colors duration-300 dark:text-white md:text-3xl lg:text-4xl">Hi, It`s Fahrul Maulana</h1>
               </div>
               <div className="mt-2 md:mt-4">
                 <Preview/>
               </div>
               <div className="mt-2 md:mt-4">
-                <p className="text-white text-sm sm:text-base md:text-lg xl:text-lg =">
+                <p className="text-sm text-slate-700 transition-colors duration-300 dark:text-slate-200 sm:text-base md:text-lg xl:text-lg">
                   I'm a passionate Fullstack Developer with experience in building scalable web applications from front to back. I enjoy crafting clean, efficient code and turning complex problems into elegant solutions. With a strong foundation in both frontend and backend technologies, I aim to build user-focused, high-performance digital products.
                 </p>
               </div>

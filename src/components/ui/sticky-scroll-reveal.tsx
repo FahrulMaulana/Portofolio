@@ -38,11 +38,10 @@ export const StickyScroll = ({
     setActiveCard(closestBreakpointIndex);
   });
 
-  // Removed background colors as we want transparent backgrounds
-  const purpleBorderColors = [
-    "rgb(168 85 247)", // purple-500
-    "rgb(147 51 234)", // purple-600
-    "rgb(126 34 206)", // purple-700
+  const accentBorderColors = [
+    "rgb(6 182 212)",  // cyan-500
+    "rgb(8 145 178)",  // cyan-600
+    "rgb(14 116 144)", // cyan-700
   ];
 
   // Changed gradients to use purple tones
@@ -54,17 +53,17 @@ export const StickyScroll = ({
   ];
 
   const [backgroundGradient, setBackgroundGradient] = useState(linearGradients[0]);
-  const [borderColor, setBorderColor] = useState(purpleBorderColors[0]);
+  const [borderColor, setBorderColor] = useState(accentBorderColors[0]);
 
   useEffect(() => {
     setBackgroundGradient(linearGradients[activeCard % linearGradients.length]);
-    setBorderColor(purpleBorderColors[activeCard % purpleBorderColors.length]);
+    setBorderColor(accentBorderColors[activeCard % accentBorderColors.length]);
   }, [activeCard]);
 
   return (
     <motion.div
       // Removed backgroundColor animation and using a transparent background instead
-      className="h-[30rem] overflow-y-auto flex justify-start relative space-x-10 rounded-md p-10 bg-transparent border-2 border-purple-500 backdrop-blur-md mx-4 sm:mx-20"
+      className="h-[30rem] overflow-y-auto flex justify-start relative space-x-10 rounded-md p-10 bg-white/80 dark:bg-transparent border-2 border-slate-200 dark:border-cyan-500 backdrop-blur-md mx-4 sm:mx-20"
       ref={ref}
         >
       <div className="div relative flex items-start px-4">
@@ -78,7 +77,7 @@ export const StickyScroll = ({
                 animate={{
                   opacity: activeCard === index ? 1 : 0.3,
                 }}
-                className="text-2xl font-bold text-slate-100"
+                className="text-2xl font-bold text-slate-900 transition-colors duration-300 dark:text-slate-100"
               >
                 {item.title}
               </motion.h2>
@@ -89,7 +88,7 @@ export const StickyScroll = ({
                 animate={{
                   opacity: activeCard === index ? 1 : 0.3,
                 }}
-                className="text-kg text-slate-300 max-w-sm mt-10"
+                className="text-kg mt-10 max-w-sm text-slate-700 transition-colors duration-300 dark:text-slate-300"
               >
                 {item.description}
               </motion.p>

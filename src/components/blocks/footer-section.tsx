@@ -56,13 +56,13 @@ const footerLinks: FooterSection[] = [
 
 export function Footer() {
     return (
-        <footer className="md:rounded-t-6xl relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-4xl border-t bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 py-12 lg:py-16 text-white">
+        <footer className="md:rounded-t-6xl relative mx-auto flex w-full max-w-6xl flex-col items-center justify-center rounded-t-4xl border-t border-slate-300/70 bg-slate-100/80 px-6 py-12 text-slate-800 transition-colors duration-300 dark:border-white/15 dark:bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] dark:text-white lg:py-16">
             <div className="bg-foreground/20 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur" />
 
             <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
-                <AnimatedContainer className="space-y-4 text-white">
-                    <FrameIcon className="size-8 text-white" />
-                    <p className="text-white mt-8 text-sm md:mt-0">
+                <AnimatedContainer className="space-y-4">
+                    <FrameIcon className="size-8 text-slate-800 transition-colors duration-300 dark:text-white" />
+                    <p className="mt-8 text-sm text-slate-700 transition-colors duration-300 dark:text-white md:mt-0">
                         © {new Date().getFullYear()} Fahrul Maulana. All rights reserved.
                     </p>
                 </AnimatedContainer>
@@ -104,7 +104,7 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
     const shouldReduceMotion = useReducedMotion();
 
     if (shouldReduceMotion) {
-        return <div className={`${className} text-white`}>{children}</div>;
+        return <div className={className}>{children}</div>;
     }
 
     return (
@@ -113,7 +113,7 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
             whileInView={{ filter: 'blur(0px)', translateY: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay, duration: 0.8 }}
-            className={`${className} text-white`}
+            className={className}
         >
             {children}
         </motion.div>

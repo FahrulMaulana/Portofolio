@@ -50,8 +50,8 @@ function Experience() {
         <div ref={sectionRef} className="relative min-h-screen w-full overflow-hidden">
             {/* Header for the entire Skills section */}
             <div className="relative mt-24 top-0 left-0 right-0 z-0 text-center">
-                <h1 className="text-4xl lg:text-5xl font-bold text-white font-bold mb-2">Experience</h1> {/* Mengurangi margin bawah */}
-                <p className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto px-4"> {/* Menambahkan margin bawah kecil */}
+                <h1 className="mb-2 text-4xl font-bold text-slate-950 transition-colors duration-300 dark:text-white lg:text-5xl">Experience</h1> {/* Mengurangi margin bawah */}
+                <p className="mx-auto max-w-3xl px-4 text-base text-slate-700 transition-colors duration-300 dark:text-slate-300 sm:text-lg"> {/* Menambahkan margin bawah kecil */}
                     Explore my skills and expertise through this interactive timeline.
                 </p>
             </div>
