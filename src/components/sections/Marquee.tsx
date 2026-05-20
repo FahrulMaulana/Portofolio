@@ -9,7 +9,7 @@ export default function Marquee() {
         {Array(COUNT * 2).fill(null).map((_, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-1 text-2xl sm:text-3xl font-bold text-white/80 uppercase tracking-tight whitespace-nowrap px-6"
+            className="inline-flex items-center gap-1 text-base sm:text-2xl lg:text-3xl font-bold text-white/80 uppercase tracking-tight whitespace-nowrap px-4 sm:px-6"
           >
             <span className="text-[#aaff45]/60 mr-1">—</span>
             {personalInfo.name}
