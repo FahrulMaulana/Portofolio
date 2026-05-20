@@ -20,7 +20,7 @@ export const personalInfo = {
     { label: "WhatsApp",   href: "https://wa.me/6281212154019" },
   ],
   stats: [
-    { value: "2+",  label: "Years in Experience" },
+    { value: "3+",  label: "Years in Experience" },
     { value: "5+",  label: "Clients Worldwide" },
     { value: "10+", label: "Completed Projects" },
   ],
