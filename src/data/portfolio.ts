@@ -7,21 +7,24 @@ export const personalInfo = {
   firstName: "Fahrul",
   lastName: "Maulana",
   role: "Full Stack Developer",
-  tagline: "Hey, 👋 I'm a Full Stack Developer",
+  tagline: "Open for collaborations & full-stack roles.",
+  location: "Tangerang Selatan, Indonesia",
+  coordinates: "6.34° S, 106.74° E",
+  signature: "From Indonesia with Code.",
   email: "fahruluyah12@gmail.com",
   phone: "+62 812-1215-4019",
   bio: "I craft fast, scalable, and user-friendly web applications with modern JavaScript frameworks — combining React on the frontend with robust server-side solutions using Node.js.",
   cvUrl: "/fahrulCV.pdf",
-  profileImage: "/foto1.png",
+  profileImage: "/fahrul-avatar-3d.png",
   socials: [
-    { label: "GitHub",     href: "https://github.com/FahrulMaulana" },
-    { label: "LinkedIn",   href: "https://www.linkedin.com/in/fahrul-maulana-3297b616b" },
-    { label: "Instagram",  href: "https://www.instagram.com/fhlmln_828" },
-    { label: "WhatsApp",   href: "https://wa.me/6281212154019" },
+    { label: "GitHub", href: "https://github.com/FahrulMaulana" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/fahrul-maulana-3297b616b" },
+    { label: "Instagram", href: "https://www.instagram.com/fhlmln_828" },
+    { label: "WhatsApp", href: "https://wa.me/6281212154019" },
   ],
   stats: [
-    { value: "3+",  label: "Years in Experience" },
-    { value: "5+",  label: "Clients Worldwide" },
+    { value: "3+", label: "Years in Experience" },
+    { value: "5+", label: "Clients Worldwide" },
     { value: "10+", label: "Completed Projects" },
   ],
 };
@@ -31,82 +34,129 @@ export const personalInfo = {
 // ─────────────────────────────────────────────────────────────
 export const skills = {
   frontend: [
-    "HTML", "CSS", "JavaScript", "TypeScript",
-    "React", "Next.js", "Tailwind CSS", "Vite",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Tailwind CSS",
+    "Vite",
   ],
   backend: [
-    "Node.js", "NestJS", "Express.js",
-    "MongoDB", "PostgreSQL", "PHP", "Laravel", "REST API",
+    "Node.js",
+    "NestJS",
+    "Express.js",
+    "MongoDB",
+    "PostgreSQL",
+    "PHP",
+    "Laravel",
+    "REST API",
   ],
-  tools: [
-    "Git", "GitHub", "Docker", "Postman",
-    "VS Code", "Linux", "AWS",
-  ],
+  tools: ["Git", "GitHub", "Docker", "Postman", "VS Code", "Linux", "AWS"],
 };
 
 // ─────────────────────────────────────────────────────────────
-//  Projects
+//  Projects (Flagship first for the 3D Ring-Binder Showcase)
 // ─────────────────────────────────────────────────────────────
-export const projects = [
+export interface ProjectItem {
+  id: number;
+  code: string;
+  title: string;
+  designation: string;
+  year: string;
+  metric: string;
+  metricLabel: string;
+  description: string;
+  image: string;
+  tags: string[];
+  link: string;
+}
+
+export const projects: ProjectItem[] = [
+  {
+    id: 6,
+    code: "01",
+    title: "Nivessa",
+    designation: "Vinyl Records E-Commerce Platform",
+    year: "2025",
+    metric: "300K+",
+    metricLabel: "Catalog Records",
+    description:
+      "Full-stack e-commerce platform for one of LA's largest vinyl record stores. Features a 300,000+ product catalog, cart & wishlist, buy/sell/trade system, live events listings, in-store inventory management, and worldwide shipping.",
+    image: "/nivessa.png",
+    tags: ["Next.js", "Node.js", "PostgreSQL", "REST API"],
+    link: "https://nivessa.com",
+  },
   {
     id: 1,
+    code: "02",
     title: "PPDB",
     designation: "Digital Enrollment Platform",
+    year: "2024",
+    metric: "E2E",
+    metricLabel: "Admission Suite",
     description:
-      "PPDB has streamlined the entire student admission process with its intuitive interface and powerful features. Built for modern schools that need a reliable digital solution.",
+      "PPDB has streamlined the entire student admission process for SMK Sasmita with an intuitive registration flow, automated verification, and secure role-based dashboards.",
     image: "/ppdb.png",
     tags: ["NestJS", "React", "PostgreSQL", "JWT"],
     link: "#",
   },
   {
     id: 2,
+    code: "03",
     title: "Journal Management",
     designation: "Research Submission & Review System",
+    year: "2024",
+    metric: "3-TIER",
+    metricLabel: "Editorial Workflow",
     description:
-      "This platform brings clarity, control, and convenience to managing academic journals. Built for editors, reviewers, and authors alike.",
+      "Brings clarity, control, and speed to academic journal publishing — uniting authors, peer reviewers, and chief editors in a structured submission pipeline.",
     image: "/majour.png",
     tags: ["Next.js", "Node.js", "MongoDB", "REST API"],
     link: "#",
   },
   {
+    id: 5,
+    code: "04",
+    title: "PAW Directory",
+    designation: "Local Business Directory Platform",
+    year: "2025",
+    metric: "FAST",
+    metricLabel: "Local Discovery",
+    description:
+      "Connects people with trusted local businesses in seconds — featuring categorized search, verified listings, and fast server-rendered browsing.",
+    image: "/b2.png",
+    tags: ["Next.js", "MongoDB", "Tailwind CSS"],
+    link: "#",
+  },
+  {
     id: 3,
+    code: "05",
     title: "YTMP3",
     designation: "YouTube to MP3 Downloader",
+    year: "2023",
+    metric: "320K",
+    metricLabel: "Audio Conversion",
     description:
-      "A simple application to download MP3 audio from YouTube videos. Users paste a YouTube link and get high-quality audio files in seconds.",
+      "A lightweight web utility to convert and download crisp MP3 audio from YouTube videos — paste any link and receive processed audio files in seconds.",
     image: "/mp3.png",
     tags: ["Node.js", "Express", "JavaScript", "HTML/CSS"],
     link: "#",
   },
   {
     id: 4,
+    code: "06",
     title: "Company Profile",
     designation: "Welding Workshop Business Website",
+    year: "2024",
+    metric: "100%",
+    metricLabel: "Responsive Build",
     description:
-      "A modern and responsive company profile website showcasing services, project gallery, and contact information in a clean user-friendly layout.",
+      "A modern, responsive company profile showcasing fabrication services, completed workshop gallery, and instant WhatsApp quotation channels.",
     image: "/12.png",
     tags: ["React", "Tailwind CSS", "Vite"],
     link: "#",
-  },
-  {
-    id: 5,
-    title: "PAW Directory",
-    designation: "Local Business Directory Platform",
-    description:
-      "PAW directory connects people with trusted local businesses in seconds — the easiest way to discover what's around you.",
-    image: "/b2.png",
-    tags: ["Next.js", "MongoDB", "Tailwind CSS"],
-    link: "#",
-  },
-  {
-    id: 6,
-    title: "Nivessa",
-    designation: "Vinyl Records E-Commerce Platform",
-    description:
-      "Full-stack e-commerce platform for one of LA's largest vinyl record stores. Features a 300,000+ product catalog, cart & wishlist, buy/sell/trade system, live events listings, in-store inventory management, and worldwide shipping.",
-    image: "/nivessa.png",
-    tags: ["Next.js", "Node.js", "PostgreSQL", "REST API"],
-    link: "https://nivessa.com",
   },
 ];
 
@@ -116,6 +166,7 @@ export const projects = [
 export const experiences = [
   {
     company: "Nivessa Vinyl Records",
+    shortName: "NIVESSA",
     role: "Full Stack Developer",
     type: "Part-time",
     period: "Oct 2025 – Present",
@@ -129,19 +180,21 @@ export const experiences = [
   },
   {
     company: "Pamulang University",
+    shortName: "PAMULANG UNIV.",
     role: "Back End Developer",
     type: "Full-time · Apprenticeship",
     period: "Jan 2024 – Present",
     duration: "2 yrs 5 mos",
     location: "Tangerang Selatan, Banten, Indonesia · On-site",
     description:
-      "Started as an intern at Yayasan Sasmita Jaya (Pamulang University), building an Online Student Admission (PMB) system for SMK 1 & SMK 2 Sasmita end-to-end. Continued as a full-time Back End Developer, developing and maintaining server-side systems for the university's internal digital infrastructure — designing RESTful APIs, managing databases, and collaborating with cross-functional teams.",
+      "Started as an intern at Yayasan Sasmita Jaya (Pamulang University), building an Online Student Admission (PMB) system for SMK 1 & SMK 2 Sasmita end-to-end. Continued as a full-time Back End Developer, designing RESTful APIs, managing databases, and collaborating with cross-functional teams.",
     skills: ["NestJS", "Node.js", "PostgreSQL", "PHP", "Laravel", "JavaScript", "REST API"],
     logo: "/UNPAM_logo1.png",
     badge: "UP",
   },
   {
     company: "Nexinus™",
+    shortName: "NEXINUS",
     role: "Fullstack Developer",
     type: "Part-time",
     period: "Jun 2025 – Dec 2025",
@@ -156,37 +209,113 @@ export const experiences = [
 ];
 
 // ─────────────────────────────────────────────────────────────
-//  Services
+//  Capabilities / Services (Merged with Tech Stack)
 // ─────────────────────────────────────────────────────────────
 export const services = [
   {
     id: "01",
-    title: "Custom Web Development",
+    title: "Frontend Engineering",
+    shortTitle: "FRONTEND",
     description:
-      "Build complete web applications from scratch — frontend to backend — optimized for speed, security, and scalability. Every line of code is clean, documented, and performance-focused.",
+      "Pixel-perfect, responsive interfaces using React, Next.js, and Tailwind CSS. Translating editorial designs into fast, accessible, and expressive user experiences.",
+    stack: skills.frontend,
   },
   {
     id: "02",
-    title: "Frontend Engineering",
+    title: "Server Logic & API Development",
+    shortTitle: "BACKEND & API",
     description:
-      "Pixel-perfect, responsive interfaces using React, Next.js, and Tailwind CSS. I translate designs into fast, accessible, and interactive user experiences that work flawlessly on all devices.",
+      "Scalable RESTful architectures, secure authentication flows, and reliable database modeling built with Node.js, NestJS, Express, PostgreSQL, and MongoDB.",
+    stack: skills.backend,
   },
   {
     id: "03",
-    title: "Server Logic & API Development",
+    title: "Full Stack Application Delivery",
+    shortTitle: "FULL STACK",
     description:
-      "RESTful and efficient backend services built with Node.js, NestJS, and Express. I design scalable architectures, secure API endpoints, and reliable database integrations.",
+      "End-to-end web products engineered from zero to production — uniting high-craft interfaces with resilient server-side systems for e-commerce, edtech, and SaaS.",
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "MongoDB", "JWT"],
   },
   {
     id: "04",
-    title: "Full Stack Application Development",
+    title: "DevOps, Cloud & Tooling",
+    shortTitle: "DEVOPS & TOOLS",
     description:
-      "End-to-end web applications that handle everything from UI/UX to databases. I bridge the gap between frontend and backend for a seamless, cohesive product experience.",
+      "Clean Git workflows, containerized environments, API testing suites, and cloud-ready deployments built for stability and maintainable team collaboration.",
+    stack: skills.tools,
   },
 ];
 
 // ─────────────────────────────────────────────────────────────
-//  Testimonials
+//  Process Steps
+// ─────────────────────────────────────────────────────────────
+export interface ProcessStep {
+  number: string;
+  cadence: string;
+  subtitle: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+  artifacts: string[];
+}
+
+export const processSteps: ProcessStep[] = [
+  {
+    number: "01",
+    cadence: "Week 01",
+    subtitle: "Discovery & System Architecture",
+    title: "Plan & Architect",
+    description:
+      "Understanding product goals, user flows, database schemas, and technical constraints before a single line of code is written — eliminating costly rewrites later.",
+    deliverables: [
+      "Product Scope & Technical Spec",
+      "Database ER Diagram & Schema",
+      "REST API Contract & Auth Flow",
+      "Component & Route Architecture",
+    ],
+    artifacts: ["System Blueprint", "PostgreSQL / MongoDB", "API Spec", "Milestones"],
+  },
+  {
+    number: "02",
+    cadence: "Week 02–05",
+    subtitle: "Parallel Frontend & Backend Sprints",
+    title: "Build & Develop",
+    description:
+      "Engineering responsive interfaces and resilient server-side APIs in parallel — clean, strongly typed, modular, and reviewed against real user scenarios.",
+    deliverables: [
+      "Responsive React / Next.js UI",
+      "Scalable Node.js / NestJS APIs",
+      "JWT Auth, Validation & Security",
+      "Weekly Staging Demos & QA",
+    ],
+    artifacts: ["TypeScript", "React / Next.js", "NestJS / Node.js", "Docker"],
+  },
+  {
+    number: "03",
+    cadence: "Launch & Beyond",
+    subtitle: "Production Rollout & Continuous Scale",
+    title: "Launch & Support",
+    description:
+      "Smooth production deployment with performance auditing, observability, and ongoing iteration so your product stays fast, reliable, and ready to scale.",
+    deliverables: [
+      "Production Deployment & CI/CD",
+      "Core Web Vitals & SEO Tuning",
+      "Error Monitoring & Health Checks",
+      "Post-Launch Feature Iteration",
+    ],
+    artifacts: ["Linux / AWS", "GitHub Actions", "Lighthouse Audit", "SLA Support"],
+  },
+];
+
+export const engineeringPrinciples = [
+  { code: "01", label: "Strongly Typed Codebases" },
+  { code: "02", label: "Performance & SEO First" },
+  { code: "03", label: "Async Remote-Ready" },
+  { code: "04", label: "End-to-End Ownership" },
+];
+
+// ─────────────────────────────────────────────────────────────
+//  Testimonials / Clients / Blogs (Preserved for compatibility)
 // ─────────────────────────────────────────────────────────────
 export const testimonials = [
   {
@@ -212,21 +341,15 @@ export const testimonials = [
   },
 ];
 
-// ─────────────────────────────────────────────────────────────
-//  Clients (marquee logos / names)
-// ─────────────────────────────────────────────────────────────
 export const clients = [
   { name: "Pamulang University", logo: "/UNPAM_logo1.png" },
-  { name: "Nivessa Vinyl",        logo: null },
-  { name: "Nexinus",              logo: "/nexinus_logo.jpeg" },
-  { name: "Indian Jaya",          logo: null },
-  { name: "PAW Directory",        logo: null },
-  { name: "SMK Sasmita",          logo: null },
+  { name: "Nivessa Vinyl", logo: null },
+  { name: "Nexinus", logo: "/nexinus_logo.jpeg" },
+  { name: "Indian Jaya", logo: null },
+  { name: "PAW Directory", logo: null },
+  { name: "SMK Sasmita", logo: null },
 ];
 
-// ─────────────────────────────────────────────────────────────
-//  Blog Posts
-// ─────────────────────────────────────────────────────────────
 export const blogs = [
   {
     id: 1,

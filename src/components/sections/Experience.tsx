@@ -1,158 +1,356 @@
-import { motion } from "framer-motion";
-import { MapPin, ExternalLink } from "lucide-react";
-import { experiences } from "@/data/portfolio";
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
-});
-
-// Group consecutive entries from the same company
-function groupExperiences() {
-  const groups: { company: string; logo: string; badge: string; entries: typeof experiences }[] = [];
-
-  for (const exp of experiences) {
-    const last = groups[groups.length - 1];
-
-    if (last && last.company === exp.company) {
-      last.entries.push(exp);
-    } else {
-      groups.push({
-        company: exp.company,
-        logo: exp.logo,
-        badge: exp.badge,
-        entries: [exp],
-      });
-    }
-  }
-
-  return groups;
-}
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, MapPin } from "lucide-react";
+import { experiences, personalInfo } from "@/data/portfolio";
+import {
+  EASE_EDITORIAL,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from "@/lib/gsap";
 
 export default function Experience() {
-  const groups = groupExperiences();
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const ribbonRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeIdxRef = useRef(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const ribbon = ribbonRef.current;
+    if (!track || !ribbon) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      if (prefersReducedMotion()) return;
+
+      // Scrub horizontal ribbon weaving THROUGH the split "3+" numeral (sxlvx.de #auszeichnungen)
+      const tween = gsap.fromTo(
+        ribbon,
+        { xPercent: 26 },
+        {
+          xPercent: -68,
+          ease: "none",
+          scrollTrigger: {
+            trigger: track,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.75,
+            onUpdate: (self) => {
+              const vel = gsap.utils.clamp(-8, 8, self.getVelocity() / 420);
+              gsap.to(ribbon, {
+                skewX: -vel,
+                duration: 0.35,
+                ease: "power2.out",
+                overwrite: "auto",
+              });
+
+              const idx = Math.min(
+                experiences.length - 1,
+                Math.floor(self.progress * experiences.length)
+              );
+              if (idx !== activeIdxRef.current) {
+                activeIdxRef.current = idx;
+                setActiveIdx(idx);
+                if (cardRef.current) {
+                  gsap.fromTo(
+                    cardRef.current,
+                    { y: 14, opacity: 0.25 },
+                    { y: 0, opacity: 1, duration: 0.45, ease: EASE_EDITORIAL }
+                  );
+                }
+              }
+            },
+          },
+        }
+      );
+
+      stRef.current = tween.scrollTrigger ?? null;
+
+      return () => {
+        stRef.current = null;
+      };
+    });
+
+    // Mobile cards stagger reveal
+    mm.add("(max-width: 1023px)", () => {
+      if (prefersReducedMotion()) return;
+      gsap.from(".exp-mobile-card", {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: EASE_EDITORIAL,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  const jumpToRole = (idx: number) => {
+    const st = stRef.current;
+    if (st && window.innerWidth >= 1024 && !prefersReducedMotion()) {
+      const ratio = (idx + 0.5) / experiences.length;
+      const y = st.start + (st.end - st.start) * ratio;
+      gsap.to(window, { duration: 0.8, scrollTo: { y }, ease: "power3.inOut" });
+
+      return;
+    }
+
+    activeIdxRef.current = idx;
+    setActiveIdx(idx);
+  };
+
+  const current = experiences[activeIdx];
 
   return (
-    <section id="experience" className="bg-[#0a0a0a] py-24 lg:py-32">
-      <div className="max-w-4xl mx-auto px-6 lg:px-12">
-        {/* Section label */}
-        <motion.p {...fadeUp(0)} className="section-label mb-3">
-          // Experience
-        </motion.p>
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="relative bg-[#F5F0E8] paper-grain text-[#0C0C0B] border-t border-[#0C0C0B]/10"
+    >
+      {/* ================================================================
+          DESKTOP: Sculptural Embossed "3+" Depth-Weave Stage (sxlvx.de)
+          ================================================================ */}
+      <div ref={trackRef} className="hidden lg:block relative h-[280vh]">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between px-[var(--page-pad)] py-20">
+          {/* Layer 0: Embossed "3+" BACK half */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+          >
+            <span className="embossed-numeral font-display font-bold text-[clamp(24rem,64vh,46rem)] leading-none tracking-[-0.06em]">
+              3+
+            </span>
+          </div>
 
-        <motion.h2
-          {...fadeUp(0.08)}
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-16 leading-tight"
-        >
-          Where I've Worked
-        </motion.h2>
+          {/* Layer 10: Horizontal Weaving Employers Ribbon (passes BETWEEN back & front of "3+") */}
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-10 overflow-visible">
+            <div
+              ref={ribbonRef}
+              className="flex items-center gap-24 xl:gap-32 whitespace-nowrap will-change-transform"
+            >
+              {experiences.map((exp, idx) => {
+                const isActive = idx === activeIdx;
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-[#aaff45]/30 hidden sm:block" />
+                return (
+                  <div
+                    key={exp.company}
+                    className="inline-flex flex-col items-start shrink-0"
+                  >
+                    <span
+                      className={`font-display font-bold text-[clamp(4.4rem,9vw,8.8rem)] leading-[0.86] transition-colors duration-400 ${
+                        isActive ? "text-[#0C0C0B]" : "text-[#C9B99A]"
+                      }`}
+                    >
+                      {exp.shortName}
+                    </span>
+                    <span
+                      className={`font-mono-tech text-xs uppercase tracking-[0.2em] mt-2 transition-opacity duration-300 ${
+                        isActive
+                          ? "text-[#3F6B07] opacity-100"
+                          : "text-[#0C0C0B]/35 opacity-60"
+                      }`}
+                    >
+                      {exp.role} &middot; {exp.period}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
-          <div className="space-y-10">
-            {groups.map((group, gi) => (
-              <motion.div
-                key={group.company + gi}
-                {...fadeUp(0.1 + gi * 0.1)}
-                className="relative"
+          {/* Layer 20: Embossed "3+" FRONT-RIGHT half (creates authentic depth weave!) */}
+          <div
+            aria-hidden="true"
+            className="embossed-front-clip pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+          >
+            <span className="embossed-numeral font-display font-bold text-[clamp(24rem,64vh,46rem)] leading-none tracking-[-0.06em]">
+              3+
+            </span>
+          </div>
+
+          {/* Layer 30: Pinned Top-Left Title + Selector Pills */}
+          <div className="relative z-30 flex items-start justify-between gap-6">
+            <div>
+              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#3F6B07] mb-2">
+                (04 &middot; Career Journey)
+              </p>
+              <h2 className="font-display font-bold text-[clamp(2.8rem,5vw,4.8rem)] leading-[0.88] text-[#0C0C0B]">
+                3+ YEARS IN PRODUCTION<span className="text-[#3F6B07]">.</span>
+              </h2>
+              <p className="text-sm text-[#0C0C0B]/60 mt-2 max-w-sm">
+                Remote &amp; on-site full-stack engineering across Los Angeles,
+                Indonesia, and India.
+              </p>
+            </div>
+
+            {/* Interactive jump pills */}
+            <div className="flex flex-col items-end gap-2">
+              <div className="flex items-center gap-1.5">
+                {experiences.map((exp, idx) => (
+                  <button
+                    key={exp.company}
+                    type="button"
+                    onClick={() => jumpToRole(idx)}
+                    className={`px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] uppercase tracking-[0.12em] transition-all cursor-pointer ${
+                      idx === activeIdx
+                        ? "bg-[#0C0C0B] text-[#AAFF45]"
+                        : "bg-[#0C0C0B]/8 text-[#0C0C0B]/65 hover:bg-[#0C0C0B]/15"
+                    }`}
+                  >
+                    0{idx + 1} &middot; {exp.badge}
+                  </button>
+                ))}
+              </div>
+              <a
+                href={personalInfo.socials[1].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sweep-underline inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#0C0C0B]/65 hover:text-[#0C0C0B]"
               >
-                {/* Company header row */}
-                <div className="flex items-start gap-5 sm:gap-6">
-                  {/* Logo circle (sits on the timeline line) */}
-                  <div className="relative z-10 flex-shrink-0 w-12 h-12 rounded-xl overflow-hidden bg-white border border-white/[0.1] flex items-center justify-center">
-                    {group.logo ? (
+                Full LinkedIn Profile
+                <ExternalLink size={12} />
+              </a>
+            </div>
+          </div>
+
+          {/* Layer 30: Pinned Bottom-Right Live Dossier Card */}
+          <div className="relative z-30 flex items-end justify-between gap-6">
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#0C0C0B]/45">
+              Scroll to scrub timeline &middot; 0{activeIdx + 1} / 0
+              {experiences.length}
+            </div>
+
+            <div
+              ref={cardRef}
+              className="w-[min(520px,46vw)] rounded-2xl bg-[#FEFFF8]/94 backdrop-blur-md border border-[#0C0C0B]/14 p-6 shadow-[0_24px_64px_rgba(12,12,11,0.12)]"
+            >
+              <div className="flex items-start justify-between gap-4 mb-3">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-white border border-[#0C0C0B]/12 overflow-hidden flex items-center justify-center shrink-0">
+                    {current.logo ? (
                       <img
-                        src={group.logo}
-                        alt={group.company}
+                        src={current.logo}
+                        alt={current.company}
                         className="w-full h-full object-contain p-1"
                       />
                     ) : (
-                      <span className="text-sm font-bold text-[#333]">{group.badge}</span>
+                      <span className="font-mono-tech text-xs font-bold">
+                        {current.badge}
+                      </span>
                     )}
                   </div>
-
-                  {/* Company name */}
-                  <div className="pt-2.5">
-                    <h3 className="text-base font-semibold text-white">{group.company}</h3>
-                    {group.entries.length > 1 && (
-                      <p className="text-xs text-white/30 mt-0.5">
-                        {group.entries.length} positions
-                      </p>
-                    )}
+                  <div>
+                    <h3 className="text-base font-semibold text-[#0C0C0B] leading-tight">
+                      {current.company}
+                    </h3>
+                    <p className="text-xs text-[#0C0C0B]/60 mt-0.5">
+                      {current.role} &middot; {current.type}
+                    </p>
                   </div>
                 </div>
 
-                {/* Entries under this company */}
-                <div className="sm:pl-[4.25rem] mt-4 space-y-6">
-                  {group.entries.map((exp, ei) => (
-                    <div
-                      key={ei}
-                      className="bg-[#111111] border border-white/[0.07] rounded-2xl p-5 hover:border-white/[0.15] transition-colors"
-                    >
-                      {/* Role + type badge */}
-                      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                        <div>
-                          <p className="text-sm font-semibold text-white">{exp.role}</p>
-                          <p className="text-xs text-white/40 mt-0.5">{exp.type}</p>
-                        </div>
+                <span className="shrink-0 rounded-full bg-[#0C0C0B] text-[#AAFF45] font-mono-tech text-[10px] uppercase tracking-[0.12em] px-3 py-1">
+                  {current.period}
+                </span>
+              </div>
 
-                        <span className="text-xs font-mono text-[#aaff45]/60 bg-[#aaff45]/[0.06] border border-[#aaff45]/20 rounded-full px-3 py-1 whitespace-nowrap">
-                          {exp.period}
-                          {exp.duration && (
-                            <span className="ml-1 text-white/20">· {exp.duration}</span>
-                          )}
-                        </span>
-                      </div>
+              <div className="flex items-center gap-1.5 text-xs text-[#0C0C0B]/50 mb-3">
+                <MapPin size={12} />
+                <span>
+                  {current.location} &middot; {current.duration}
+                </span>
+              </div>
 
-                      {/* Location */}
-                      <div className="flex items-center gap-1.5 text-xs text-white/30 mb-3">
-                        <MapPin size={11} />
-                        <span>{exp.location}</span>
-                      </div>
+              <p className="text-sm text-[#0C0C0B]/72 leading-relaxed mb-4">
+                {current.description}
+              </p>
 
-                      {/* Description */}
-                      {exp.description && (
-                        <p className="text-sm text-white/50 leading-relaxed mb-4">
-                          {exp.description}
-                        </p>
-                      )}
-
-                      {/* Skills */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {exp.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="text-xs text-white/50 border border-white/[0.1] rounded-full px-2.5 py-0.5 hover:border-white/30 hover:text-white/80 transition-colors"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+              <div className="flex flex-wrap gap-1.5">
+                {current.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-[#F5F0E8] border border-[#0C0C0B]/12 text-[#0C0C0B]/80"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* LinkedIn CTA */}
-        <motion.div {...fadeUp(0.4)} className="mt-14 flex justify-center">
-          <a
-            href="https://www.linkedin.com/in/fahrul-maulana-3297b616b"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white border border-white/[0.1] hover:border-white/30 rounded-full px-6 py-3 transition-all"
-          >
-            View full profile on LinkedIn
-            <ExternalLink size={13} />
-          </a>
-        </motion.div>
+      {/* ================================================================
+          MOBILE / TABLET: Clean Editorial Vertical Career Cards
+          ================================================================ */}
+      <div className="lg:hidden px-[var(--page-pad)] py-20">
+        <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#3F6B07] mb-2">
+          (04 &middot; Career Journey)
+        </p>
+        <h2 className="font-display font-bold text-[clamp(3rem,12vw,4.5rem)] leading-[0.88] text-[#0C0C0B] mb-10">
+          3+ YEARS IN PRODUCTION<span className="text-[#3F6B07]">.</span>
+        </h2>
+
+        <div className="space-y-6">
+          {experiences.map((exp, idx) => (
+            <article
+              key={exp.company}
+              className="exp-mobile-card rounded-2xl bg-[#FEFFF8] border border-[#0C0C0B]/12 p-5 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-white border border-[#0C0C0B]/12 overflow-hidden flex items-center justify-center shrink-0">
+                    <img
+                      src={exp.logo}
+                      alt={exp.company}
+                      className="w-full h-full object-contain p-1"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#3F6B07]">
+                      0{idx + 1} &middot; {exp.period}
+                    </p>
+                    <h3 className="text-base font-semibold text-[#0C0C0B]">
+                      {exp.company}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-sm font-medium text-[#0C0C0B]/80">
+                {exp.role} &middot; {exp.type}
+              </p>
+              <p className="flex items-center gap-1.5 text-xs text-[#0C0C0B]/50 mt-1 mb-3">
+                <MapPin size={12} />
+                {exp.location}
+              </p>
+              <p className="text-sm text-[#0C0C0B]/68 leading-relaxed mb-4">
+                {exp.description}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {exp.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="font-mono-tech text-[11px] px-2.5 py-1 rounded-full bg-[#F5F0E8] border border-[#0C0C0B]/12 text-[#0C0C0B]/80"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
