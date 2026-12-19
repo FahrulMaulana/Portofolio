@@ -412,12 +412,17 @@ export default function IntroDiveTransition({
     };
 
     let touchStartY = 0;
+    let touchStartedOnPortrait = false;
     const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0]?.clientY ?? 0;
+      const target = e.target as HTMLElement | null;
+      touchStartedOnPortrait = Boolean(target?.closest("[data-liquid-portrait]"));
+      touchStartY = e.touches?.[0]?.clientY ?? 0;
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (!readyRef.current || menuOpenRef.current) return;
+      if (touchStartedOnPortrait || !readyRef.current || menuOpenRef.current) {
+        return;
+      }
 
       const now = performance.now();
       if (isGlidingRef.current || now < cooldownUntilRef.current) {
@@ -426,7 +431,7 @@ export default function IntroDiveTransition({
         return;
       }
 
-      const currentY = e.touches[0]?.clientY ?? touchStartY;
+      const currentY = e.touches?.[0]?.clientY ?? touchStartY;
       const dy = touchStartY - currentY;
       if (Math.abs(dy) < 22) return;
 
@@ -440,6 +445,10 @@ export default function IntroDiveTransition({
         e.preventDefault();
         startAutoGlide("up");
       }
+    };
+
+    const onTouchEnd = () => {
+      touchStartedOnPortrait = false;
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -481,6 +490,8 @@ export default function IntroDiveTransition({
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", onResize);
 
@@ -500,6 +511,8 @@ export default function IntroDiveTransition({
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("resize", onResize);
       glideTweenRef.current?.kill();

@@ -31,9 +31,9 @@ export default function Experience() {
       // Scrub horizontal ribbon weaving THROUGH the split "3+" numeral (sxlvx.de #auszeichnungen)
       const tween = gsap.fromTo(
         ribbon,
-        { xPercent: 26 },
+        { xPercent: 22 },
         {
-          xPercent: -68,
+          xPercent: -78,
           ease: "none",
           scrollTrigger: {
             trigger: track,
@@ -121,7 +121,7 @@ export default function Experience() {
       {/* ================================================================
           DESKTOP: Sculptural Embossed "3+" Depth-Weave Stage (sxlvx.de)
           ================================================================ */}
-      <div ref={trackRef} className="hidden lg:block relative h-[280vh]">
+      <div ref={trackRef} className="hidden lg:block relative h-[340vh]">
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between px-[var(--page-pad)] py-20">
           {/* Layer 0: Embossed "3+" BACK half */}
           <div
@@ -189,8 +189,8 @@ export default function Experience() {
                 3+ YEARS IN PRODUCTION<span className="text-[#3F6B07]">.</span>
               </h2>
               <p className="text-sm text-[#0C0C0B]/60 mt-2 max-w-sm">
-                Remote &amp; on-site full-stack engineering across Los Angeles,
-                Indonesia, and India.
+                Remote &amp; on-site backend, full-stack, and technical SEO
+                engineering across the USA, Indonesia, and India.
               </p>
             </div>
 
@@ -237,23 +237,36 @@ export default function Experience() {
             >
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-white border border-[#0C0C0B]/12 overflow-hidden flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#0C0C0B] text-[#AAFF45] border border-[#0C0C0B]/12 overflow-hidden flex items-center justify-center shrink-0">
                     {current.logo ? (
                       <img
                         src={current.logo}
                         alt={current.company}
-                        className="w-full h-full object-contain p-1"
+                        className="w-full h-full object-contain p-1 bg-white"
                       />
                     ) : (
-                      <span className="font-mono-tech text-xs font-bold">
+                      <span className="font-mono-tech text-xs font-bold tracking-wider">
                         {current.badge}
                       </span>
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-[#0C0C0B] leading-tight">
-                      {current.company}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-base font-semibold text-[#0C0C0B] leading-tight">
+                        {current.company}
+                      </h3>
+                      {current.website && (
+                        <a
+                          href={current.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${current.company}`}
+                          className="text-[#0C0C0B]/40 hover:text-[#3F6B07] transition-colors"
+                        >
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
                     <p className="text-xs text-[#0C0C0B]/60 mt-0.5">
                       {current.role} &middot; {current.type}
                     </p>
@@ -310,20 +323,39 @@ export default function Experience() {
             >
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-white border border-[#0C0C0B]/12 overflow-hidden flex items-center justify-center shrink-0">
-                    <img
-                      src={exp.logo}
-                      alt={exp.company}
-                      className="w-full h-full object-contain p-1"
-                    />
+                  <div className="w-11 h-11 rounded-xl bg-[#0C0C0B] text-[#AAFF45] border border-[#0C0C0B]/12 overflow-hidden flex items-center justify-center shrink-0">
+                    {exp.logo ? (
+                      <img
+                        src={exp.logo}
+                        alt={exp.company}
+                        className="w-full h-full object-contain p-1 bg-white"
+                      />
+                    ) : (
+                      <span className="font-mono-tech text-xs font-bold tracking-wider">
+                        {exp.badge}
+                      </span>
+                    )}
                   </div>
                   <div>
                     <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#3F6B07]">
                       0{idx + 1} &middot; {exp.period}
                     </p>
-                    <h3 className="text-base font-semibold text-[#0C0C0B]">
-                      {exp.company}
-                    </h3>
+                    <div className="flex items-center gap-1.5">
+                      <h3 className="text-base font-semibold text-[#0C0C0B]">
+                        {exp.company}
+                      </h3>
+                      {exp.website && (
+                        <a
+                          href={exp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${exp.company}`}
+                          className="text-[#0C0C0B]/40 hover:text-[#3F6B07] transition-colors"
+                        >
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

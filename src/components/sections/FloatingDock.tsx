@@ -43,7 +43,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "JOURNEY",
     dockLabel: "Experience",
     previewImage: "/majour.png",
-    previewCaption: "3+ Years · Nivessa, Pamulang Univ, Nexinus",
+    previewCaption: "3+ Years · AyiConnect, Pamulang Univ, Nivessa, Nexinus",
   },
   {
     num: "05",

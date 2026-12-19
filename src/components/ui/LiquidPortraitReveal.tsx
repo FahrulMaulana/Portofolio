@@ -488,81 +488,102 @@ export default function LiquidPortraitReveal({
         if (!disposed) setFallbackMode(true);
       });
 
-    // Global pointer listener mapped into the portrait's exact viewport rect so
-    // layout wrappers never swallow hover gestures while buttons/links remain clickable
-    const handlePointerMove = (e: PointerEvent) => {
+    // Shared helper to map viewport client coordinates into portrait ripple space
+    const feedPoint = (clientX: number, clientY: number, isStart = false) => {
       if (!activeRef.current || !texturesReady) {
         insidePortrait = false;
         lastX = -1;
         lastY = -1;
 
-        return;
+        return false;
       }
 
       const rect = container.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
+      if (rect.width < 10 || rect.height < 10) return false;
 
-      const u = (e.clientX - rect.left) / rect.width;
-      const v = (e.clientY - rect.top) / rect.height;
+      const u = (clientX - rect.left) / rect.width;
+      const v = (clientY - rect.top) / rect.height;
 
-      const isInside = u >= 0.04 && u <= 0.96 && v >= 0.04 && v <= 0.92;
+      const isInside = u >= 0.02 && u <= 0.98 && v >= 0.02 && v <= 0.96;
 
       if (!isInside) {
         insidePortrait = false;
         lastX = -1;
         lastY = -1;
 
-        return;
+        return false;
       }
 
       insidePortrait = true;
       hoverU = u;
       hoverV = v;
 
-      if (lastX < 0 || lastY < 0) {
-        // Initial finger dip splash on enter!
-        disturbAt(u, v, 0.95, 0.82, 15.0);
+      if (isStart || lastX < 0 || lastY < 0) {
+        // Finger dip splash on enter / touchstart
+        disturbAt(u, v, isStart ? 1.05 : 0.95, isStart ? 0.92 : 0.82, isStart ? 15.5 : 15.0);
       } else {
         const dx = u - lastX;
         const dy = v - lastY;
         const dist = Math.hypot(dx, dy);
         // Interpolate along drag stroke for continuous silky water wake
-        const steps = Math.max(1, Math.min(18, Math.ceil(dist * 75)));
-        const speedBoost = Math.min(1.4, 0.6 + dist * 16);
+        const steps = Math.max(1, Math.min(20, Math.ceil(dist * 80)));
+        const speedBoost = Math.min(1.45, 0.6 + dist * 16);
 
         for (let s = 1; s <= steps; s++) {
           const t = s / steps;
           const su = lastX + dx * t;
           const sv = lastY + dy * t;
-          disturbAt(
-            su,
-            sv,
-            0.42 * speedBoost,
-            0.54,
-            14.0
-          );
+          disturbAt(su, sv, 0.42 * speedBoost, 0.56, 14.5);
         }
       }
 
       lastX = u;
       lastY = v;
       ensureLoop();
+
+      return true;
+    };
+
+    // Desktop mouse hover/drag mapped globally so layout wrappers never block ripples
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      feedPoint(e.clientX, e.clientY, false);
     };
 
     const handlePointerDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      feedPoint(e.clientX, e.clientY, true);
+    };
+
+    // Dedicated mobile touch-drag listeners directly on the portrait container
+    let activeTouchId: number | null = null;
+
+    const handleTouchStart = (e: TouchEvent) => {
       if (!activeRef.current || !texturesReady) return;
-      const rect = container.getBoundingClientRect();
-      const u = (e.clientX - rect.left) / rect.width;
-      const v = (e.clientY - rect.top) / rect.height;
-      if (u >= 0.04 && u <= 0.96 && v >= 0.04 && v <= 0.92) {
-        disturbAt(u, v, 1.05, 0.92, 15.5);
-        lastX = u;
-        lastY = v;
-        hoverU = u;
-        hoverV = v;
-        insidePortrait = true;
-        ensureLoop();
+      const touch = e.changedTouches?.[0] ?? e.touches?.[0];
+      if (!touch) return;
+      activeTouchId = touch.identifier;
+      if (feedPoint(touch.clientX, touch.clientY, true)) {
+        e.preventDefault();
       }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (activeTouchId === null || !activeRef.current || !texturesReady) return;
+      const list = e.touches ? Array.from(e.touches) : [];
+      const touch =
+        list.find((t) => t.identifier === activeTouchId) ?? list[0];
+      if (!touch) return;
+      // Keep page from scrolling while dragging finger across the portrait water surface
+      e.preventDefault();
+      feedPoint(touch.clientX, touch.clientY, false);
+    };
+
+    const handleTouchEnd = () => {
+      activeTouchId = null;
+      insidePortrait = false;
+      lastX = -1;
+      lastY = -1;
     };
 
     const handlePointerLeaveWindow = () => {
@@ -580,6 +601,10 @@ export default function LiquidPortraitReveal({
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    container.addEventListener("touchstart", handleTouchStart, { passive: false });
+    container.addEventListener("touchmove", handleTouchMove, { passive: false });
+    container.addEventListener("touchend", handleTouchEnd, { passive: true });
+    container.addEventListener("touchcancel", handleTouchEnd, { passive: true });
     document.addEventListener("pointerleave", handlePointerLeaveWindow);
 
     return () => {
@@ -589,6 +614,10 @@ export default function LiquidPortraitReveal({
       ro.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("touchend", handleTouchEnd);
+      container.removeEventListener("touchcancel", handleTouchEnd);
       document.removeEventListener("pointerleave", handlePointerLeaveWindow);
       if (avatarTex) gl.deleteTexture(avatarTex);
       if (realTex) gl.deleteTexture(realTex);
@@ -636,11 +665,13 @@ export default function LiquidPortraitReveal({
   return (
     <div
       ref={containerRef}
-      className={`relative aspect-[896/1200] select-none ${className}`}
+      data-liquid-portrait="true"
+      className={`relative aspect-[896/1200] select-none touch-none ${
+        active ? "pointer-events-auto" : "pointer-events-none"
+      } ${className}`}
       aria-label={alt}
       role="img"
     >
-      {/* Keep underlying SSR/SEO image fallback cleanly hidden once WebGL canvas paints */}
       <canvas
         ref={canvasRef}
         className="block w-full h-full"
