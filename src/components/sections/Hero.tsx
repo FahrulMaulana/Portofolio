@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, Download } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
+import LiquidPortraitReveal from "@/components/ui/LiquidPortraitReveal";
 import { EASE_EDITORIAL, gsap, prefersReducedMotion, scrollToSection } from "@/lib/gsap";
 
 export type HeroMode = "fine" | "bold";
@@ -204,15 +205,18 @@ export default function Hero({ ready, mode, onModeChange }: HeroProps) {
           </span>
         </div>
 
-        {/* Centered monochrome high-contrast 3D stylized portrait (in-flow on mobile, absolute on lg+) */}
+        {/* Centered monochrome high-contrast 3D stylized portrait with liquid water-reveal */}
         <div
           ref={portraitBoldRef}
           className="pointer-events-none relative flex-1 flex justify-center items-center my-1 lg:my-0 lg:flex-none lg:absolute lg:inset-x-0 lg:bottom-12 lg:items-end z-10"
         >
-          <img
-            src={personalInfo.profileImage}
+          <LiquidPortraitReveal
+            avatarSrc={personalInfo.profileImage}
+            realSrc={personalInfo.realProfileImage}
             alt={personalInfo.name}
-            className="hero-avatar-breathe h-[270px] sm:h-[360px] lg:h-[74svh] max-h-[780px] w-auto object-contain object-bottom grayscale contrast-[1.15] brightness-[0.98]"
+            monochrome
+            active={ready && mode === "bold"}
+            className="hero-avatar-breathe h-[270px] sm:h-[360px] lg:h-[74svh] max-h-[780px] w-auto"
           />
         </div>
 
@@ -338,7 +342,7 @@ export default function Hero({ ready, mode, onModeChange }: HeroProps) {
           </div>
         </div>
 
-        {/* Centered Feathered 3D Stylized Portrait (in-flow on mobile so zero text overlap, absolute on lg+) */}
+        {/* Centered Feathered 3D Stylized Portrait with Interactive Water-Ripple Real-Face Reveal */}
         <div
           ref={portraitFineRef}
           className="hero-portrait-entrance pointer-events-none relative flex-1 flex justify-center items-center my-2 lg:my-0 lg:flex-none lg:absolute lg:inset-x-0 lg:bottom-14 lg:items-end z-10"
@@ -347,10 +351,12 @@ export default function Hero({ ready, mode, onModeChange }: HeroProps) {
             {/* Soft studio aura behind character shoulders */}
             <div className="absolute bottom-10 lg:bottom-24 w-[220px] h-[220px] sm:w-[340px] sm:h-[340px] lg:w-[440px] lg:h-[440px] rounded-full bg-[#AAFF45]/20 blur-[70px] lg:blur-[90px]" />
             <div className="absolute bottom-14 lg:bottom-32 w-[160px] h-[160px] sm:w-[260px] sm:h-[260px] lg:w-[320px] lg:h-[320px] rounded-full bg-teal-300/15 blur-[60px] lg:blur-[70px]" />
-            <img
-              src={personalInfo.profileImage}
+            <LiquidPortraitReveal
+              avatarSrc={personalInfo.profileImage}
+              realSrc={personalInfo.realProfileImage}
               alt={personalInfo.name}
-              className="hero-avatar-breathe relative h-[230px] sm:h-[340px] lg:h-[78svh] max-h-[790px] w-auto object-contain object-bottom"
+              active={ready && mode === "fine"}
+              className="hero-avatar-breathe relative h-[230px] sm:h-[340px] lg:h-[78svh] max-h-[790px] w-auto"
             />
           </div>
         </div>

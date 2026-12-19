@@ -16,6 +16,7 @@ export const personalInfo = {
   bio: "I craft fast, scalable, and user-friendly web applications with modern JavaScript frameworks — combining React on the frontend with robust server-side solutions using Node.js.",
   cvUrl: "/fahrulCV.pdf",
   profileImage: "/fahrul-avatar-3d.png",
+  realProfileImage: "/fahrul-real-feathered.png",
   socials: [
     { label: "GitHub", href: "https://github.com/FahrulMaulana" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/fahrul-maulana-3297b616b" },
